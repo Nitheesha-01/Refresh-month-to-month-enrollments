@@ -1,0 +1,7 @@
+@EndUserText.label: 'Service Definition'
+define service ZUJJ_BP_SD {
+  expose ZUJJ_BP_C      as BusinessPartner;
+  expose ZUJJ_CONT_C    as Contract;
+  expose ZUJJ_ADDR_C    as Address;
+  expose ZUJJ_STATUS_VH as StatusVH;
+}

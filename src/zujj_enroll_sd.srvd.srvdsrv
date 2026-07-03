@@ -1,0 +1,5 @@
+@EndUserText.label: 'service definition'
+define service ZUJJ_ENROLL_SD {
+  expose zujj_enroll_c  as Enrollment;
+  expose ZUJJ_STATUS_VH as StatusVH;
+}

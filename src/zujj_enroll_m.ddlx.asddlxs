@@ -1,0 +1,126 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName:       'Enrollment',
+  typeNamePlural: 'Month to Month New Enrollments',
+  title:          { type: #STANDARD, value: 'BpNumber' },
+  description:    { type: #STANDARD, value: 'StatusText' }
+}
+@UI.presentationVariant: [{
+  sortOrder:      [{ by: 'Enrolledon', direction: #DESC }],
+  visualizations: [{ type: #AS_LINEITEM }]
+}]
+
+
+annotate entity zujj_enroll_c with
+{
+  //   @UI.selectionField: [{ position: 10 }]
+  //  Enrolledon;
+  //  @UI.selectionField: [{ position: 20 }]
+  //  Status;
+  //  @UI.selectionField: [{ position: 30 }]
+  //  BpNumber;
+
+  @UI.lineItem: [
+    { position: 10,  label: 'BP Number' }]
+  //    { type: #FOR_ACTION, dataAction: 'ActivateEnrollment',
+  //      label: 'Activate',   position: 201 },
+  //    { type: #FOR_ACTION, dataAction: 'CancelEnrollment',
+  //      label: 'Cancel',     position: 202 },
+  //    { type: #FOR_ACTION, dataAction: 'SuspendEnrollment',
+  //      label: 'Suspend',    position: 203 },
+  //      { type: #FOR_ACTION, dataAction: 'ReactivateEnrollment',
+  //      label: 'Reactivate', position: 204 }
+  //  ]
+  @UI.identification: [{ position: 10 }]
+  @EndUserText.label: 'BP Number'
+  @UI.selectionField: [{ position: 10 }]
+  BpNumber;
+
+  @UI.lineItem:       [{ position: 20, label: 'First Name' }]
+  @UI.identification: [{ position: 20 , label: 'First Name' }]
+  Firstname;
+
+  @UI.lineItem:       [{ position: 30, label: 'Last Name' }]
+  @UI.identification: [{ position: 30, label: 'Last Name' }]
+  Lastname;
+
+  @UI.lineItem:       [{ position: 40, label: 'Email Address' }]
+  @UI.identification: [{ position: 40 , label: 'Email Address'}]
+
+  Email;
+
+  @UI.lineItem:       [{ position: 50, label: 'Model Number' }]
+  @UI.identification: [{ position: 50, label: 'Model Number' }]
+  Model;
+
+  @UI.lineItem:       [{ position: 60, label: 'Serial Number' }]
+  @UI.identification: [{ position: 60, label: 'Serial Number'  }]
+  Serial;
+
+  @UI.lineItem:       [{ position: 70, label: 'Enrolled On' }]
+  @UI.identification: [{ position: 70, label: 'Enrolled On' }]
+  @EndUserText.label: 'Enrolled On'
+  @UI.selectionField: [{ position: 20 }]
+  Enrolledon;
+
+  @UI.lineItem:       [{ position: 80, label: 'Cancelled On' }]
+  @UI.identification: [{ position: 80, label: 'Cancelled On'  }]
+  //  @UI.selectionField: [{ position: 30 }]
+  Cancelledon;
+
+  @UI.lineItem:       [{ position: 90, label: 'Suspend Start Date' }]
+  @UI.identification: [{ position: 90, label: 'Suspend Start Date' }]
+  Suspendstart;
+
+  @UI.lineItem:       [{ position: 100, label: 'Suspend End Date' }]
+  @UI.identification: [{ position: 100, label: 'Suspend End Date' }]
+  Suspendend;
+
+  @UI.lineItem:       [{ position: 110, label: 'Street1' }]
+  @UI.identification: [{ position: 110, label: 'Street1' }]
+  Street1;
+
+  @UI.lineItem:       [{ position: 120, label: 'Street2' }]
+  @UI.identification: [{ position: 120, label: 'Street2' }]
+  Street2;
+
+  @UI.lineItem:       [{ position: 130, label: 'City' }]
+  @UI.identification: [{ position: 130, label: 'City'  }]
+  City;
+
+  @UI.lineItem:       [{ position: 140, label: 'State' }]
+  @UI.identification: [{ position: 140, label: 'State' }]
+  State;
+
+  @UI.lineItem:       [{ position: 150, label: 'Country' }]
+  @UI.identification: [{ position: 150 , label: 'Country'}]
+  Country;
+
+  @UI.lineItem:       [{ position: 160, label: 'Zipcode' }]
+  @UI.identification: [{ position: 160 , label: 'Zipcode'}]
+  Zipcode;
+
+  @UI.lineItem: [{ position: 170, label: 'Status',
+                   criticality: 'StatusCriticality',
+                   criticalityRepresentation: #WITH_ICON }]
+  @UI.identification: [{ position: 170 }]
+  @Consumption.filter.selectionType: #SINGLE
+  @UI.selectionField: [{ position: 10 }]
+  Status;
+
+  @UI.hidden: true
+  StatusText;
+  @UI.hidden: true
+  StatusCriticality;
+  @UI.hidden: true
+  ContractUuid;
+  @UI.hidden: true
+  BpUuid;
+  @UI.hidden: true
+  ContractId;
+  @UI.hidden: true
+  AddrUuid;
+  @UI.hidden: true
+  LocalLastChangedAt;
+
+}

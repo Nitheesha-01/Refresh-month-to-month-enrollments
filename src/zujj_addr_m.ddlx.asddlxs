@@ -1,0 +1,50 @@
+@Metadata.layer: #CORE
+annotate entity ZUJJ_ADDR_C with
+{
+  @UI.facet: [{ id: 'Address',
+  purpose: #STANDARD,
+  type: #IDENTIFICATION_REFERENCE,
+  label: 'Address',
+  position: 10
+  }]
+  @UI.hidden: true
+  AddrUuid;
+  @UI.hidden: true
+  BpUuid;
+  @UI.hidden: true
+  ContractUuid;
+  @UI.lineItem:       [{ position: 10, label: 'AddrId' }]
+  @UI.identification: [{ position: 10, label: 'AddrId' }]
+  AddrId;
+
+  @UI.lineItem:       [{ position: 20, label: 'Street1' }]
+  @UI.identification: [{ position: 20, label: 'Street1' }]
+  Street1;
+
+  @UI.lineItem:       [{ position: 30, label: 'Street2' }]
+  @UI.identification: [{ position: 30, label: 'Street2' }]
+  Street2;
+
+  @UI.lineItem:       [{ position: 40, label: 'City' }]
+  @UI.identification: [{ position: 40, label: 'City' }]
+  City;
+
+  @UI.lineItem:       [{ position: 50, label: 'State' }]
+  @UI.identification: [{ position: 50, label: 'State' }]
+  State;
+
+  @UI.lineItem:       [{ position: 60, label: 'Country' }]
+  @UI.identification: [{ position: 60, label: 'Country' }]
+  Country;
+
+  @UI.lineItem:       [{ position: 70, label: 'Zipcode' }]
+  @UI.identification: [{ position: 70, label: 'Zipcode' }]
+  Zipcode;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+  /* Associations */
+  // _BP;
+  // _Contract;
+
+}

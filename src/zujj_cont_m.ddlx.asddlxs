@@ -1,0 +1,87 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName:       'Enrollment',
+  typeNamePlural: 'Month to Month New Enrollments',
+  title:          { type: #STANDARD, value: 'ContractId' },
+  description:    { type: #STANDARD, value: 'StatusText' }
+}
+
+annotate entity ZUJJ_CONT_C with
+{
+  @UI.facet: [
+      { id:            'ContractFacet',
+        purpose:       #STANDARD,
+        type:          #IDENTIFICATION_REFERENCE,
+        label:         'Enrollment Details',
+        position:      10 },
+
+      { id:            'AddressFacet',
+        purpose:       #STANDARD,
+        type:          #LINEITEM_REFERENCE,
+        label:         'Address Details',
+        position:      20,
+        targetElement: '_Address' }
+    ]
+
+  @UI.hidden: true
+  ContractUuid;
+  @UI.hidden: true
+  BpUuid;
+  @UI.lineItem: [{ position: 10, label: 'Contract ID' },
+    { type: #FOR_ACTION, dataAction: 'ActivateContract',
+      label: 'Activate',   position: 201 },
+    { type: #FOR_ACTION, dataAction: 'CancelContract',
+      label: 'Cancel',     position: 202 },
+    { type: #FOR_ACTION, dataAction: 'SuspendContract',
+      label: 'Suspend',    position: 203 },
+    { type: #FOR_ACTION, dataAction: 'ReactivateContract',
+      label: 'Reactivate', position: 204 }
+  ]
+
+  //  @UI.lineItem:       [{ position: 10, label: 'ContractId' }]
+  @UI.identification: [{ position: 10, label: 'ContractId' }]
+  @UI.selectionField: [{ position: 10 }]
+  ContractId;
+
+  @UI.lineItem:       [{ position: 20, label: 'Model Number' }]
+  @UI.identification: [{ position: 20, label: 'Model Number' }]
+  Model;
+
+  @UI.lineItem:       [{ position: 30, label: 'Serial Number' }]
+  @UI.identification: [{ position: 30, label: 'Serial Number' }]
+  Serial;
+  @UI.lineItem: [{ position: 40, label: 'Status',
+                     criticality: 'StatusCriticality',
+                     criticalityRepresentation: #WITH_ICON }]
+  @UI.identification: [{ position: 40, label:'Status' }]
+  @UI.selectionField: [{ position: 20 }]
+  Status;
+  @UI.hidden: true
+  StatusText;
+  @UI.hidden: true
+  StatusCriticality;
+
+  @UI.lineItem:       [{ position: 50, label: 'Enrolled On' }]
+  @UI.identification: [{ position: 50,label: 'Enrolled On'  }]
+  @UI.selectionField: [{ position: 30 }]
+  Enrolledon;
+
+  @UI.lineItem:       [{ position: 60, label: 'Cancelled On' }]
+  @UI.identification: [{ position: 60, label: 'Cancelled On' }]
+  Cancelledon;
+
+  @UI.lineItem:       [{ position: 70, label: 'Suspend Start Date' }]
+  @UI.identification: [{ position: 70, label: 'Suspend Start Date' }]
+  Suspendstart;
+
+  @UI.lineItem:       [{ position: 80, label: 'Suspend End Date' }]
+  @UI.identification: [{ position: 80, label: 'Suspend End Date'  }]
+  Suspendend;
+  @UI.hidden: true
+  LocalLastChangedAt;
+  /* Associations */
+  //   _Address;
+  //   _BP;
+  //   _StatusVH;
+
+}

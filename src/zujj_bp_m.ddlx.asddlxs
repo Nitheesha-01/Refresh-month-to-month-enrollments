@@ -1,0 +1,60 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName:       'Business Partner',
+  typeNamePlural: 'Business Partners',
+  title:          { type: #STANDARD, value: 'BpNumber' },
+  description:    { type: #STANDARD, value: 'Firstname' }
+}
+
+annotate entity ZUJJ_BP_C with
+{
+  @UI.facet: [
+      { id:            'BPFacet',
+        purpose:       #STANDARD,
+        type:          #IDENTIFICATION_REFERENCE,
+        label:         'BP Details',
+        position:      10 },
+
+      { id:            'ContractFacet',
+        purpose:       #STANDARD,
+        type:          #LINEITEM_REFERENCE,
+        label:         'Enrollments',
+        position:      20,
+        targetElement: '_Contract' }
+    ]
+  @UI.hidden: true
+  BpUuid;
+
+  @UI.lineItem:       [{ position: 10, label: 'BP Number' }]
+  @UI.identification: [{ position: 10, label: 'BP Number' }]
+  @UI.selectionField: [{ position: 10 }]
+  Bpnumber;
+
+  @UI.lineItem:       [{ position: 20, label: 'First Name' }]
+  @UI.identification: [{ position: 20, label: 'First Name' }]
+  Firstname;
+
+  @UI.lineItem:       [{ position: 30, label: 'Last Name' }]
+  @UI.identification: [{ position: 30, label: 'Last Name'  }]
+  Lastname;
+
+  @UI.lineItem:       [{ position: 40, label: 'Email Address' }]
+  @UI.identification: [{ position: 40, label: 'Email Address' }]
+  Email;
+  @UI.hidden: true
+  LocalCreatedBy;
+  @UI.hidden: true
+  LocalCreatedAt;
+  @UI.hidden: true
+  LocalLastChangedBy;
+  @UI.hidden: true
+  LocalLastChangedAt;
+  @UI.hidden: true
+  LastChangedAt;
+  /* Associations */
+  //   _ActiveContracts;
+  //   _CancelledContracts;
+  //   _Contract;
+  //   _SuspendedContracts;
+
+}
